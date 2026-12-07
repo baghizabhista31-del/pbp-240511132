@@ -1,0 +1,14 @@
+<?php
+require '../config/database.php';require '../config/helpers.php';require_admin();
+$total=(int)$pdo->query("SELECT COUNT(*) FROM bookings")->fetchColumn();
+$pending=(int)$pdo->query("SELECT COUNT(*) FROM bookings WHERE status='pending_payment'")->fetchColumn();
+$confirmed=(int)$pdo->query("SELECT COUNT(*) FROM bookings WHERE status='confirmed'")->fetchColumn();
+$revenue=(float)$pdo->query("SELECT COALESCE(SUM(paid_amount),0) FROM bookings WHERE paid_amount > 0")->fetchColumn();
+$recent=$pdo->query("SELECT b.*,f.name field_name FROM bookings b JOIN fields f ON f.id=b.field_id ORDER BY b.created_at DESC LIMIT 8")->fetchAll();
+$pageTitle='Dashboard Admin';$isAdminPage=true;include '../partials/header.php';
+?>
+<div class="container-fluid"><div class="row"><aside class="col-lg-2 admin-sidebar p-4 d-none d-lg-block"><div class="small text-uppercase text-secondary mb-3">Menu admin</div><a class="d-block text-white text-decoration-none py-2" href="dashboard.php"><i class="bi bi-grid me-2"></i>Dashboard</a><a class="d-block text-white text-decoration-none py-2" href="lapangan.php"><i class="bi bi-dribbble me-2"></i>Lapangan</a><a class="d-block text-white text-decoration-none py-2" href="pesanan.php"><i class="bi bi-calendar2-check me-2"></i>Pesanan</a></aside><main class="col-lg-10 p-4 p-lg-5"><div class="d-flex justify-content-between align-items-center mb-4"><div><div class="eyebrow">RINGKASAN SISTEM</div><h1 class="fw-bold">Dashboard</h1><p class="muted">Selamat datang, <?= e($_SESSION['admin_name']) ?>.</p></div><a class="btn btn-green" href="pesanan.php">Kelola pesanan</a></div>
+<div class="row g-3 mb-4"><?php foreach([['Total booking',$total,'bi-calendar2-week'],['Menunggu',$pending,'bi-hourglass-split'],['Dikonfirmasi',$confirmed,'bi-check-circle'],['Pembayaran diterima',rupiah($revenue),'bi-cash-stack']] as $s): ?><div class="col-md-6 col-xl-3"><div class="stat-card"><div class="muted small"><?= $s[0] ?></div><div class="stat-number"><?= $s[1] ?></div><i class="bi <?= $s[2] ?> text-success"></i></div></div><?php endforeach; ?></div>
+<div class="panel-card p-3 p-lg-4"><div class="d-flex justify-content-between mb-3"><h5 class="fw-bold">Booking terbaru</h5><a href="pesanan.php">Lihat semua</a></div><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Kode</th><th>Pelanggan</th><th>Lapangan</th><th>Tanggal</th><th>Total</th><th>Status</th></tr></thead><tbody><?php foreach($recent as $b): ?><tr><td><?= e($b['booking_code']) ?></td><td><?= e($b['customer_name']) ?></td><td><?= e($b['field_name']) ?></td><td><?= date('d/m/Y',strtotime($b['booking_date'])) ?></td><td><?= rupiah($b['total_price']) ?></td><td><?= e($b['status']) ?></td></tr><?php endforeach; ?><?php if(!$recent): ?><tr><td colspan="6" class="text-center muted">Belum ada booking.</td></tr><?php endif; ?></tbody></table></div></div>
+</main></div></div>
+<?php include '../partials/footer.php'; ?>
