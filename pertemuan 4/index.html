@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>To-Do List - [Nama Kamu]</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>📝 To-Do List</h1>
+
+    <!-- Form untuk menambah tugas -->
+    <form id="todo-form">
+      <input type="text" id="todo-input" placeholder="Tambah tugas..." required>
+      <button type="submit">Tambah</button>
+    </form>
+
+    <!-- Tempat daftar tugas akan muncul -->
+    <ul id="todo-list"></ul>
+
+    <!-- Penghitung total tugas -->
+    <p id="counter">Total: 0 tugas</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
