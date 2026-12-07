@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Mahasiswa - Pertemuan 7</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Data Mahasiswa</h1>
+    <p>Praktikum Pertemuan 7 — Express.js + MongoDB</p>
+  </header>
+
+  <main>
+    <section class="form-section">
+      <h2 id="form-title">Tambah Mahasiswa</h2>
+      <form id="form-mahasiswa">
+        <input type="hidden" id="mahasiswa-id" />
+        <div class="form-group">
+          <label for="nama">Nama</label>
+          <input type="text" id="nama" placeholder="Nama lengkap" required />
+        </div>
+        <div class="form-group">
+          <label for="nim">NIM</label>
+          <input type="text" id="nim" placeholder="Contoh: 2021003" required />
+        </div>
+        <div class="form-group">
+          <label for="jurusan">Jurusan</label>
+          <input type="text" id="jurusan" placeholder="Teknik Informatika" />
+        </div>
+        <div class="form-group">
+          <label for="angkatan">Angkatan</label>
+          <input type="number" id="angkatan" placeholder="2021" required />
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="btn-submit">Simpan</button>
+          <button type="button" id="btn-cancel" class="btn-secondary" style="display:none;">Batal</button>
+        </div>
+      </form>
+      <p id="message" class="message"></p>
+    </section>
+
+    <section class="table-section">
+      <h2>Daftar Mahasiswa</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>NIM</th>
+            <th>Jurusan</th>
+            <th>Angkatan</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-mahasiswa">
+          <tr><td colspan="6" class="empty">Memuat data...</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Praktikum Pemrograman Berbasis Platform</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
