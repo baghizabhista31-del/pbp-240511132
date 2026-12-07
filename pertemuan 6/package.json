@@ -1,0 +1,16 @@
+{
+  "name": "lpk-4a-backend",
+  "version": "1.0.0",
+  "description": "Praktikum Pertemuan 6 - Back-End Express.js",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "keywords": [],
+  "author": "[Nama Mahasiswa]",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
